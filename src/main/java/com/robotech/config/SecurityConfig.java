@@ -38,6 +38,8 @@ public class SecurityConfig {
                 "http://localhost:5173",
                 "http://localhost:5174",
                 "http://127.0.0.1:5501",
+                "https://FrontendRobotech.onrender.com",
+                "https://frontendrobotech.onrender.com",
                 "https://robotech-frontend2.onrender.com",
                 "https://prueba1-vsoz--3000--1db57326.local-credentialless.webcontainer.io"));
         config.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "DELETE", "OPTIONS", "PATCH"));
@@ -85,7 +87,7 @@ public class SecurityConfig {
                         // ✅ Restablecimiento de email (solo ADMIN)
                         .requestMatchers("/api/admin/email-reset/**").hasRole("ADMIN")
 
-                        //edpoint eliminar club
+                        // edpoint eliminar club
 
                         .requestMatchers("/api/admin/club-deshabilitacion/**").hasRole("ADMIN")
 
@@ -104,7 +106,7 @@ public class SecurityConfig {
                         .requestMatchers("/api/sedes/**").hasRole("ADMIN") // POST/PUT/DELETE solo ADMIN
 
                         // Endpoints para club owner
-                        
+
                         .requestMatchers("/api/robots/{id}/aprobar").hasRole("CLUB_OWNER")
                         .requestMatchers("/api/robots/mi-club").hasRole("CLUB_OWNER")
                         .requestMatchers("/api/robots/mi-club/pendientes").hasRole("CLUB_OWNER")
