@@ -1,31 +1,43 @@
-# Getting Started
+# 🤖 RoboTech Backend - Guía Rápida y Documentación
 
-### Reference Documentation
-For further reference, please consider the following sections:
+> **Nota:** La documentación principal y detallada del proyecto ha sido consolidada en [README.md](file:///c:/Users/EDU/Desktop/backrobo-main/README.md).
 
-* [Official Apache Maven documentation](https://maven.apache.org/guides/index.html)
-* [Spring Boot Maven Plugin Reference Guide](https://docs.spring.io/spring-boot/3.5.6/maven-plugin)
-* [Create an OCI image](https://docs.spring.io/spring-boot/3.5.6/maven-plugin/build-image.html)
-* [Spring Web](https://docs.spring.io/spring-boot/3.5.6/reference/web/servlet.html)
-* [Spring Data JPA](https://docs.spring.io/spring-boot/3.5.6/reference/data/sql.html#data.sql.jpa-and-spring-data)
-* [Spring Security](https://docs.spring.io/spring-boot/3.5.6/reference/web/spring-security.html)
+---
 
-### Guides
-The following guides illustrate how to use some features concretely:
+## 📌 Resumen del Proyecto
 
-* [Building a RESTful Web Service](https://spring.io/guides/gs/rest-service/)
-* [Serving Web Content with Spring MVC](https://spring.io/guides/gs/serving-web-content/)
-* [Building REST services with Spring](https://spring.io/guides/tutorials/rest/)
-* [Accessing Data with JPA](https://spring.io/guides/gs/accessing-data-jpa/)
-* [Securing a Web Application](https://spring.io/guides/gs/securing-web/)
-* [Spring Boot and OAuth2](https://spring.io/guides/tutorials/spring-boot-oauth2/)
-* [Authenticating a User with LDAP](https://spring.io/guides/gs/authenticating-ldap/)
-* [Accessing data with MySQL](https://spring.io/guides/gs/accessing-data-mysql/)
+**RoboTech Backend** es una plataforma RESTful desarrollada en **Spring Boot 3.2.0** y **Java 17** para la gestión integral de competencias y torneos de robótica (Mini Sumo, Seguidor de Línea, Combate, etc.).
 
-### Maven Parent overrides
+### Capacidades Clave:
+1. **Control de Acceso Basado en Roles (RBAC):**
+   - `ROLE_ADMIN`: Administración global de clubes, sedes, categorías, usuarios y deshabilitaciones.
+   - `ROLE_CLUB_OWNER`: Gestión de su club, aprobación/rechazo de robots de sus competidores, pases y emisión de códigos de invitación.
+   - `ROLE_JUDGE`: Oficialización de torneos, asignación de modalidad (`ELIMINATORIA` o `TODOS_CONTRA_TODOS`), registro de puntajes en tiempo real y avance de llaves.
+   - `ROLE_COMPETITOR`: Registro de robots con especificaciones técnicas, inscripción a torneos aprobados y solicitud de transferencias entre clubs.
+   - `ROLE_USER`: Usuario base con capacidad de solicitar admisión a un club con cupos libres.
 
-Due to Maven's design, elements are inherited from the parent POM to the project POM.
-While most of the inheritance is fine, it also inherits unwanted elements like `<license>` and `<developers>` from the parent.
-To prevent this, the project POM contains empty overrides for these elements.
-If you manually switch to a different parent and actually want the inheritance, you need to remove those overrides.
+2. **Motor de Torneos y Brackets:**
+   - Brackets de eliminación directa validados a potencias de 2 (2, 4, 8, 16 participantes) con rondas desde `OCTAVOS` hasta `FINAL`.
+   - Modalidad de liga / todos contra todos.
+   - Algoritmo de puntuación reglamentaria (3 pts por victoria, 1 pt por empate en liga, 0 pts por derrota).
+   - Cálculo de efectividad porcentual en vivo.
 
+3. **Caché y Alto Rendimiento:**
+   - **Caffeine Cache** para la tabla de posiciones con TTL de 5 segundos e invalidación reactiva ante eventos de puntuación o finalización.
+
+4. **Automatización y Tareas Cron:**
+   - **TorneoScheduler:** Tarea cron periódica para activación automática de torneos programados por fecha.
+
+5. **Detección Inteligente Anti-Duplicados:**
+   - **SimilarityService:** Algoritmo Jaro-Winkler para prevenir colisión de nombres de robots, torneos, clubes y cuentas de correo.
+
+6. **Vistas SQL y Reportes PDF:**
+   - 5 vistas optimizadas en MySQL 8 para consultas analíticas instantáneas.
+   - Generación de reportes ejecutivos en PDF mediante **iText 7**.
+
+7. **Notificaciones por Email:**
+   - Integración transaccional con la API de **Resend**.
+
+---
+
+Para consultar la arquitectura completa en diagrama, el catálogo exhaustivo de los 18 controladores, variables de entorno y credenciales de prueba, por favor consulta [README.md](file:///c:/Users/EDU/Desktop/backrobo-main/README.md).
