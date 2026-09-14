@@ -381,7 +381,7 @@ El proyecto se configura mediante variables de entorno en el archivo `src/main/r
 | `DB_USERNAME` | Usuario de base de datos | `avnadmin` |
 | `DB_PASSWORD` | Contraseña de base de datos | *(Obligatorio)* |
 | `PORT` | Puerto de escucha del servidor | `8080` (o asignado por Render/Heroku) |
-| `FRONTEND_URL` | URL de la aplicación frontend para CORS | `https://frontendrobotech.onrender.com` |
+| `FRONTEND_URL` | URL de la aplicación frontend para CORS | `https://frontendrobotech-gfx4.onrender.com` |
 | `RESEND_API_KEY` | Llave de API para el servicio Resend | *(Obligatorio para emails)* |
 | `application.security.jwt.secret-key` | Clave secreta hexadecimal para firma JWT | Configurada en properties |
 | `application.security.jwt.expiration` | Tiempo de vida del JWT en ms | `86400000` (24 horas) |
